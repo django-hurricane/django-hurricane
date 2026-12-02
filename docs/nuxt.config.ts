@@ -27,6 +27,8 @@ export default defineNuxtConfig({
   ],
   compatibilityDate: '2026-11-06',
 
+  sourcemap: false,
+
   // Avoid noisy first-run Vite resolve errors for the experimental app manifest
   experimental: {
     appManifest: false,
