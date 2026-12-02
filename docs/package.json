@@ -22,6 +22,6 @@
     "eslint-plugin-better-tailwindcss": "^4.11.0",
     "eslint-plugin-format": "^2.0.1",
     "mermaid": "^12.3.0",
-    "nuxt": "^4.6.4"
+    "nuxt": "^4.7.0"
   }
 }
