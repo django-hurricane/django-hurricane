@@ -95,7 +95,7 @@ html.dark .docs-path-step {
   margin: 0;
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--elements-text-primary-color-static, #111827);
+  color: var(--ui-text-highlighted);
 }
 
 .docs-path-desc {
@@ -103,7 +103,7 @@ html.dark .docs-path-step {
   flex: 1;
   font-size: 0.875rem;
   line-height: 1.55;
-  color: var(--elements-text-secondary-color-static, #6b7280);
+  color: var(--ui-text-muted);
 }
 
 .docs-path-cta {

@@ -354,9 +354,9 @@ html.dark .pypi-btn {
 }
 
 .release-title {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   margin: 0 0 0.5rem 0;
   color: #111827;
 }

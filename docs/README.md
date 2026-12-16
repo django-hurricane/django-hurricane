@@ -1,6 +1,6 @@
 # 🌪️ Django Hurricane Documentation (Docus)
 
-This directory contains the documentation site for Django Hurricane, built with **[Docus](https://docus.dev/)**, **Nuxt 3**, **Nuxt Content**, **Tailwind / Nuxt Tokens**, and **Mermaid**.
+This directory contains the documentation site for Django Hurricane, built with **[Docus](https://docus.dev/)**, **Nuxt 4**, **Nuxt Content v3**, **Nuxt UI**, and **Mermaid**.
 
 ---
 

@@ -1,37 +1,132 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { defineNuxtConfig } from 'nuxt/config'
-
 export default defineNuxtConfig({
-  extends: '@nuxt-themes/docus',
+  extends: ['docus'],
+
   modules: [
     '@nuxt/eslint',
-    '~/modules/pinceau-type-imports',
-    // After layers register dirs: prefer local Prose*/ButtonLink (silences duplicate WARNs).
-    (_options, nuxt) => {
-      nuxt.hook('modules:done', () => {
-        nuxt.hook('components:dirs', (dirs) => {
-          for (const dir of dirs) {
-            if (typeof dir === 'string' || !dir.path)
-              continue
-            const path = dir.path.replace(/\\/g, '/')
-            if (!path.includes('node_modules') && path.includes('/components/global'))
-              dir.priority = 100
-            else if (path.includes('@nuxt-themes/typography') && path.includes('/global'))
-              dir.priority = 0
-            else if (path.includes('@nuxt-themes/elements') && path.includes('/globals'))
-              dir.priority = 0
-          }
-        })
-      })
-    },
+    '@barzhsieh/nuxt-content-mermaid',
   ],
+
   compatibilityDate: '2026-11-06',
 
   sourcemap: false,
 
-  // Avoid noisy first-run Vite resolve errors for the experimental app manifest
-  experimental: {
-    appManifest: false,
+  site: {
+    name: 'Django Hurricane',
+    url: 'https://django-hurricane.io',
+    description: 'The high-performance, Django-native application server with built-in edge defense, native static asset serving, and deep health observability.',
+  },
+
+  devServer: {
+    host: 'localhost',
+    port: 3000,
+  },
+
+  fonts: {
+    provider: 'google',
+    families: [
+      {
+        name: 'Roboto',
+        provider: 'google',
+        weights: [300, 400, 700],
+        styles: ['normal', 'italic'],
+      },
+      {
+        name: 'Fira Mono',
+        provider: 'google',
+        weights: [400, 700],
+      },
+    ],
+  },
+
+  contentMermaid: {
+    loader: {
+      // Mermaid types `themeVariables` as `any`; RuntimeDataMember maps `any` → `never`.
+      init: {
+        theme: 'base',
+        flowchart: {
+          padding: 20,
+          nodeSpacing: 36,
+          rankSpacing: 44,
+          diagramPadding: 16,
+          htmlLabels: true,
+          useMaxWidth: true,
+        },
+        sequence: {
+          diagramMarginX: 16,
+          diagramMarginY: 16,
+          actorMargin: 40,
+          boxMargin: 12,
+          messageMargin: 36,
+          noteMargin: 12,
+          useMaxWidth: true,
+        },
+        themeVariables: {
+          fontSize: '16px',
+          background: 'transparent',
+          primaryColor: '#f0faf6',
+          primaryTextColor: '#0c3c26',
+          primaryBorderColor: '#0c4b33',
+          lineColor: '#0c4b33',
+          secondaryColor: '#d8f3e8',
+          tertiaryColor: '#f1f5f9',
+          mainBkg: '#ffffff',
+          nodeBorder: '#0c4b33',
+          clusterBkg: '#f1f5f9',
+          clusterBorder: '#64748b',
+          titleColor: '#0c3c26',
+          edgeLabelBackground: '#ffffff',
+          actorBkg: '#ffffff',
+          actorBorder: '#0c4b33',
+          actorTextColor: '#0f172a',
+          signalColor: '#0c4b33',
+          signalTextColor: '#0f172a',
+          noteBkgColor: '#d8f3e8',
+          noteTextColor: '#0c3c26',
+          noteBorderColor: '#20aa76',
+        },
+      } as unknown as import('@barzhsieh/nuxt-content-mermaid').RuntimeMermaidConfig,
+    },
+    theme: {
+      light: 'base',
+      dark: 'base',
+    },
+    toolbar: {
+      buttons: {
+        copy: false,
+        fullscreen: false,
+        expand: true,
+      },
+    },
+    expand: true,
+  },
+
+  content: {
+    build: {
+      markdown: {
+        highlight: {
+          langs: [
+            'bash',
+            'diff',
+            'dockerfile',
+            'ini',
+            'js',
+            'json',
+            'md',
+            'mdc',
+            'mermaid',
+            'nginx',
+            'py',
+            'python',
+            'sh',
+            'toml',
+            'ts',
+            'vue',
+            'yaml',
+          ],
+        },
+      },
+    },
   },
 
   eslint: {
@@ -40,25 +135,24 @@ export default defineNuxtConfig({
     },
   },
 
-  vite: {
-    optimizeDeps: {
-      exclude: ['pinceau'],
+  llms: {
+    domain: 'https://django-hurricane.io',
+    title: 'Django Hurricane',
+    description: 'Docs for Django Hurricane: the Django-native application server with built-in edge defense, health probes, rate limiting and Prometheus metrics.',
+  },
+
+  nitro: {
+    prerender: {
+      crawlLinks: true,
+      routes: ['/sitemap.xml', '/robots.txt'],
     },
+    preset: 'github_pages',
   },
 
   app: {
     head: {
-      htmlAttrs: {
-        lang: 'en',
-      },
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-        { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-        { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        {
-          rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;700&family=Roboto:ital,wght@0,300;0,400;0,700;1,400;1,700&display=swap',
-        },
       ],
       meta: [
         { property: 'og:site_name', content: 'Django Hurricane' },
@@ -66,39 +160,6 @@ export default defineNuxtConfig({
         { property: 'og:image', content: 'https://django-hurricane.io/logo.png' },
         { name: 'twitter:card', content: 'summary_large_image' },
         { name: 'twitter:image', content: 'https://django-hurricane.io/logo.png' },
-      ],
-      style: [
-        {
-          textContent: `
-            :root {
-              --font-sans: 'Roboto', system-ui, -apple-system, sans-serif;
-              --font-mono: 'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            }
-            html, body, #__nuxt {
-              font-family: var(--font-sans);
-            }
-            code, kbd, pre, .font-mono {
-              font-family: var(--font-mono);
-            }
-            .docs-aside-tree .icon {
-              width: 1rem !important;
-              height: 1rem !important;
-              min-width: 1rem !important;
-              min-height: 1rem !important;
-              flex-shrink: 0 !important;
-              margin-right: 0.625rem !important;
-            }
-            .docs-aside-tree .link .content,
-            .docs-aside-tree .title-collapsible-button .content {
-              min-width: 0;
-            }
-            .docs-aside-tree .link .content > span,
-            .docs-aside-tree .title-collapsible-button .content > span {
-              overflow-wrap: anywhere;
-              white-space: normal;
-            }
-          `,
-        },
       ],
       script: [
         {
@@ -115,29 +176,6 @@ export default defineNuxtConfig({
             'description': 'The high-performance, Django-native application server with built-in edge defense, native static asset serving, and deep health observability.',
           }),
         },
-      ],
-    },
-  },
-
-  plugins: [
-    '~/plugins/simpleanalytics.client.js',
-    '~/plugins/canonical.ts',
-  ],
-
-  content: {
-    highlight: {
-      preload: [
-        'python',
-        'py',
-        'bash',
-        'sh',
-        'yaml',
-        'json',
-        'toml',
-        'dockerfile',
-        'nginx',
-        'mermaid',
-        'ini',
       ],
     },
   },

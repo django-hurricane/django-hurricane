@@ -4,24 +4,26 @@
   "version": "2.0.0-rc.4",
   "private": true,
   "scripts": {
-    "dev": "nuxi dev",
-    "build": "nuxi build",
-    "generate": "nuxi generate",
-    "preview": "nuxi preview",
-    "lint": "eslint",
-    "lint:fix": "eslint --fix"
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxi generate --preset github_pages",
+    "preview": "nuxt preview",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "dependencies": {
+    "@barzhsieh/nuxt-content-mermaid": "^4.0.1",
+    "@nuxt/eslint": "^1.17.0",
+    "@vueuse/core": "^15.1.0",
+    "better-sqlite3": "^12.11.1",
+    "docus": "latest",
+    "nuxt": "^4.6.4",
     "simple-analytics-vue": "^3.1.0"
   },
   "devDependencies": {
     "@antfu/eslint-config": "^10.0.0",
-    "@nuxt-themes/docus": "^1.15.1",
-    "@nuxt/eslint": "^1.17.0",
     "eslint": "^10.17.0",
     "eslint-plugin-better-tailwindcss": "^4.12.0",
-    "eslint-plugin-format": "^2.0.1",
-    "mermaid": "^12.4.1",
-    "nuxt": "^3.21.11"
+    "eslint-plugin-format": "^2.0.1"
   }
 }

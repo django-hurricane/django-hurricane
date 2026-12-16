@@ -55,11 +55,11 @@ html.dark .feature-box-tag {
   font-size: 1.125rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
-  color: var(--elements-text-primary-color-static, inherit);
+  color: var(--ui-text-highlighted);
 }
 .feature-box-content {
   font-size: 0.875rem;
   line-height: 1.625;
-  color: var(--elements-text-secondary-color-static, #6b7280);
+  color: var(--ui-text-muted);
 }
 </style>

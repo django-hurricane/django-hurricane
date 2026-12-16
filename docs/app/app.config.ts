@@ -1,0 +1,37 @@
+export default defineAppConfig({
+  ui: {
+    colors: {
+      // Custom green palette defined in app/app.css (--color-hurricane-*)
+      primary: 'hurricane',
+      neutral: 'zinc',
+    },
+  },
+  seo: {
+    titleTemplate: '%s · Django Hurricane',
+    title: 'Django Hurricane - The Django-Native Application Server',
+    description: 'The high-performance, Django-native application server with built-in edge defense, native static asset serving, and deep health observability.',
+  },
+  header: {
+    title: 'Django Hurricane',
+    logo: {
+      alt: 'Django Hurricane',
+      light: '/logo.png',
+      dark: '/logo.png',
+    },
+  },
+  navigation: {
+    // Section switcher lives in AppHeaderCenter (previous Docus layout).
+    // Keep sidebar filtered to the active section without a second header tab bar.
+    sub: 'aside',
+  },
+  socials: {
+    github: 'https://github.com/django-hurricane/django-hurricane',
+    discord: 'https://discord.gg/8NTPMVPaKy',
+    linkedin: 'https://www.linkedin.com/company/blueshoe/',
+  },
+  github: {
+    url: 'https://github.com/django-hurricane/django-hurricane',
+    branch: 'main',
+    rootDir: 'docs',
+  },
+})

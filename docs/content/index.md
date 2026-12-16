@@ -1,7 +1,6 @@
 ---
 title: Django Hurricane - The Django-Native Application Server
 navigation: false
-layout: page
 ---
 
 ::hurricane-hero
@@ -25,10 +24,11 @@ The Django-Native Application Server
 High-performance, battle-tested, and built specifically for Django. Zero-config WSGI & ASGI, built-in edge defense, and deep health observability—ready for Docker, Kubernetes, and Cloud.
 ::
 
+::landing-body
 ## Latest Release
 
-::latest-release{version="2.0.0" date="November 2026" github-url="https://github.com/django-hurricane/django-hurricane/releases/tag/2.0.0" pypi-url="https://pypi.org/project/django-hurricane/2.0.0/"}
-::
+:::latest-release{version="2.0.0" date="November 2026" github-url="https://github.com/django-hurricane/django-hurricane/releases/tag/2.0.0" pypi-url="https://pypi.org/project/django-hurricane/2.0.0/"}
+:::
 
 ---
 
@@ -36,38 +36,38 @@ High-performance, battle-tested, and built specifically for Django. Zero-config 
 
 From first install to production settings — three short stops through the docs.
 
-::docs-path
-::
+:::docs-path
+:::
 
 ---
 
 ## Built for Production Excellence
 
-::feature-boxes
-:::feature-box{tag="Engine" title="High-Performance Granian Core"}
+:::feature-boxes
+::::feature-box{tag="Engine" title="High-Performance Granian Core"}
 Fast HTTP parsing powered by Hyper & Tokio. Delivers zero-copy networking, async socket dispatch, and 2x higher throughput than Gunicorn or Tornado.
-:::
+::::
 
-:::feature-box{tag="Edge Shield" title="Fast-404 Security Defense"}
+::::feature-box{tag="Edge Shield" title="Fast-404 Security Defense"}
 Instantly drops automated scanners (probing for `.php`, `/.env`, `/wp-admin/`) at the gateway in &lt;0.35 microseconds. Shields Django middleware, sessions, and database connection pools.
-:::
+::::
 
-:::feature-box{tag="DoS Defense" title="Token-Bucket Rate Limiter"}
+::::feature-box{tag="DoS Defense" title="Token-Bucket Rate Limiter"}
 Gateway rate limiting with client IP resolution via `X-Forwarded-For` for load balancers and Ingress. Silently drops volumetric floods with zero log spam.
-:::
+::::
 
-:::feature-box{tag="Resilience" title="Lifecycle Probes & Traffic Shedding"}
+::::feature-box{tag="Resilience" title="Lifecycle Probes & Traffic Shedding"}
 Deep `/startup`, `/alive`, and `/ready` probes tied directly to Django state. Saturated worker backlogs automatically shed Ingress traffic before containers deadlock.
-:::
+::::
 
-:::feature-box{tag="Observability" title="Shared-Memory Prometheus Metrics"}
+::::feature-box{tag="Observability" title="Shared-Memory Prometheus Metrics"}
 Built-in `/metrics` exposition scraping request counts, latency averages, and queue depth. POSIX shared memory buffers aggregate cross-worker state with sub-microsecond overhead.
-:::
+::::
 
-:::feature-box{tag="Zero Config" title="WSGI & ASGI Auto-Detection"}
+::::feature-box{tag="Zero Config" title="WSGI & ASGI Auto-Detection"}
 Run any project with `python manage.py serve`. Seamlessly auto-detects `WSGI_APPLICATION` or `ASGI_APPLICATION` from your settings with zero extra config files.
+::::
 :::
-::
 
 ---
 
@@ -133,13 +133,13 @@ python manage.py serve
 2026-10-21 12:00:00 INFO hurricane.server.general Startup time is 0.114 seconds
 ```
 
-::button-link{href="/guides/getting-started"}
+:::button-link{href="/guides/getting-started"}
 Read the Getting Started Guide
-::
+:::
 
-::button-link{href="/roadmap/feature-roadmap" transparent}
+:::button-link{href="/roadmap/feature-roadmap" transparent}
 Explore the Product Roadmap &rarr;
-::
+:::
 
 ---
 
@@ -147,19 +147,19 @@ Explore the Product Roadmap &rarr;
 
 Building and scaling cloud-native workloads? Discover other developer tools and consulting services created by the team at **[Blueshoe](https://www.blueshoe.io)**:
 
-::ecosystem-cards
-:::ecosystem-card{logo="/img/ecosystem/gefyra.svg" title="Gefyra" tag="Local K8s Dev" url="https://gefyra.dev" link-text="Explore Gefyra &rarr;"}
+:::ecosystem-cards
+::::ecosystem-card{logo="/img/ecosystem/gefyra.svg" title="Gefyra" tag="Local K8s Dev" url="https://gefyra.dev" link-text="Explore Gefyra &rarr;"}
 **Blazingly-fast local application development with Kubernetes.** Run and debug local code directly in any cluster without the tedious container build-and-push loop. Connect your IDE straight to remote cluster services for instant feedback.
-:::
+::::
 
-:::ecosystem-card{logo="/img/ecosystem/pytest-kubernetes.svg" title="pytest-kubernetes" tag="Testing & CI" url="https://github.com/Blueshoe/pytest-kubernetes" link-text="View on GitHub &rarr;"}
+::::ecosystem-card{logo="/img/ecosystem/pytest-kubernetes.svg" title="pytest-kubernetes" tag="Testing & CI" url="https://github.com/Blueshoe/pytest-kubernetes" link-text="View on GitHub &rarr;"}
 **Stop mocking Kubernetes. Test against the real thing.** A lightweight pytest plugin that orchestrates authentic local clusters (k3d, kind, minikube) with a single fixture—applying manifests, port-forwarding, and cleaning up automatically.
-:::
+::::
 
-:::ecosystem-card{logo="/img/ecosystem/blueshoe.svg" title="Blueshoe Cloud Consulting" tag="Architecture & Services" url="https://www.blueshoe.io" link-text="Cloud Native Services &rarr;"}
+::::ecosystem-card{logo="/img/ecosystem/blueshoe.svg" title="Blueshoe Cloud Consulting" tag="Architecture & Services" url="https://www.blueshoe.io" link-text="Cloud Native Services &rarr;"}
 **Enterprise Kubernetes Architecture & Platform Modernization.** Partner with the creators of Hurricane and Gefyra. We help teams architect, migrate, and scale mission-critical Django and Python platforms with zero downtime.
+::::
 :::
-::
 
 ---
 
@@ -170,3 +170,4 @@ Have questions, architectural ideas, or need help optimizing your deployment? Jo
 - Chat with the team on **[Discord](https://discord.gg/8NTPMVPaKy)**
 - Follow and connect on **[LinkedIn](https://www.linkedin.com/company/blueshoe/)**
 - Star the project and contribute on **[GitHub](https://github.com/django-hurricane/django-hurricane)**
+::

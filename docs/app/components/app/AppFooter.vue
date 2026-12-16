@@ -1,67 +1,29 @@
 <script setup lang="ts">
-const { config } = useDocus()
-
 interface FooterLink {
   text: string
   href: string
-  external?: boolean
+  external: boolean
 }
 
-const contactLinks = computed<FooterLink[]>(() => {
-  const fromConfig = (config.value?.footer?.textLinks || [])
-    .filter((link: { text?: string, href?: string }) => link?.text && link?.href)
-    .map((link: { text: string, href: string, target?: string }) => ({
-      text: link.text,
-      href: link.href,
-      external: Boolean(link.target === '_blank' || link.href.startsWith('mailto:') || link.href.startsWith('http')),
-    }))
+const contactLinks: FooterLink[] = [
+  { text: 'GitHub Issues', href: 'https://github.com/django-hurricane/django-hurricane/issues', external: true },
+  { text: 'hello@blueshoe.io', href: 'mailto:hello@blueshoe.io', external: true },
+  { text: 'Discord', href: 'https://discord.gg/8NTPMVPaKy', external: true },
+  { text: 'LinkedIn', href: 'https://www.linkedin.com/company/blueshoe/', external: true },
+  { text: 'Legal Notice', href: '/legal-notice', external: false },
+  { text: 'Privacy Policy', href: '/data-privacy', external: false },
+]
 
-  return fromConfig.length
-    ? fromConfig
-    : [
-        {
-          text: 'GitHub Issues',
-          href: 'https://github.com/django-hurricane/django-hurricane/issues',
-          external: true,
-        },
-        {
-          text: 'hello@blueshoe.io',
-          href: 'mailto:hello@blueshoe.io',
-          external: true,
-        },
-        {
-          text: 'Discord',
-          href: 'https://discord.gg/8NTPMVPaKy',
-          external: true,
-        },
-        {
-          text: 'LinkedIn',
-          href: 'https://www.linkedin.com/company/blueshoe/',
-          external: true,
-        },
-        {
-          text: 'Legal Notice',
-          href: '/legal-notice',
-          external: false,
-        },
-        {
-          text: 'Privacy Policy',
-          href: '/data-privacy',
-          external: false,
-        },
-      ]
-})
-
-const icons = computed(() => config.value?.footer?.iconLinks || [])
+const icons = [
+  { label: 'GitHub', icon: 'i-simple-icons-github', href: 'https://github.com/django-hurricane/django-hurricane' },
+  { label: 'Discord', icon: 'i-simple-icons-discord', href: 'https://discord.gg/8NTPMVPaKy' },
+  { label: 'LinkedIn', icon: 'i-simple-icons-linkedin', href: 'https://www.linkedin.com/company/blueshoe/' },
+]
 </script>
 
 <template>
   <footer class="hurricane-footer">
-    <Container
-      :fluid="config?.footer?.fluid"
-      padded
-      class="footer-container"
-    >
+    <div class="footer-container">
       <div class="brand">
         <a
           class="blueshoe-link"
@@ -146,13 +108,12 @@ const icons = computed(() => config.value?.footer?.iconLinks || [])
           :aria-label="icon.label"
           :href="icon.href"
           target="_blank"
-          :rel="icon?.rel || 'noopener noreferrer'"
+          rel="noopener noreferrer"
         >
-          <Icon :name="icon.icon" />
+          <UIcon :name="icon.icon" class="size-5" />
         </a>
-        <AppSocialIcons />
       </div>
-    </Container>
+    </div>
   </footer>
 </template>
 
@@ -163,11 +124,14 @@ const icons = computed(() => config.value?.footer?.iconLinks || [])
   border-top: 1px solid rgba(156, 163, 175, 0.25);
   padding: 1.25rem 0;
 }
-html.dark .hurricane-footer {
+.dark .hurricane-footer {
   border-top-color: rgba(75, 85, 99, 0.4);
 }
 
 .footer-container {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   justify-items: center;
@@ -221,7 +185,7 @@ html.dark .hurricane-footer {
   font-weight: 500;
   color: #6b7280;
 }
-html.dark .brand-copy {
+.dark .brand-copy {
   color: #9ca3af;
 }
 
@@ -237,7 +201,7 @@ html.dark .brand-copy {
   text-decoration: none;
   color: #0c4b33;
 }
-html.dark .django-footer-badge {
+.dark .django-footer-badge {
   color: #89e7c3;
 }
 .django-footer-badge img {
@@ -251,10 +215,10 @@ html.dark .django-footer-badge {
 .dark-only {
   display: none;
 }
-html.dark .light-only {
+.dark .light-only {
   display: none;
 }
-html.dark .dark-only {
+.dark .dark-only {
   display: block;
 }
 
@@ -283,10 +247,10 @@ html.dark .dark-only {
 .text-link:hover {
   color: #0c4b33;
 }
-html.dark .text-link {
+.dark .text-link {
   color: #9ca3af;
 }
-html.dark .text-link:hover {
+.dark .text-link:hover {
   color: #e5e7eb;
 }
 

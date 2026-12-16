@@ -1,9 +1,8 @@
 ---
 title: Legal Notice
 description: Provider identification and legal notices for Django Hurricane.
-layout: page
 navigation: false
-icon: lucide:scale
+icon: i-lucide-scale
 ---
 
 # Legal Notice

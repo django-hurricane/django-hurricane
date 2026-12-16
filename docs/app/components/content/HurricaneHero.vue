@@ -2,7 +2,7 @@
 import type { PropType } from 'vue'
 import HurricaneScrollStage from './HurricaneScrollStage.vue'
 
-defineProps({
+const props = defineProps({
   cta: {
     type: Array as PropType<string[]>,
     required: false,
@@ -23,6 +23,14 @@ defineProps({
     required: false,
     default: () => [],
   },
+})
+
+const snippetLines = computed<string[]>(() => {
+  if (!props.snippet)
+    return []
+  return Array.isArray(props.snippet)
+    ? props.snippet
+    : [props.snippet]
 })
 </script>
 
@@ -61,27 +69,27 @@ defineProps({
         </a>
 
         <p v-if="$slots.announce" class="announce">
-          <ContentSlot :use="$slots.announce" unwrap="p" />
+          <slot name="announce" mdc-unwrap="p" />
         </p>
 
         <h1 class="title">
-          <ContentSlot :use="$slots.title" unwrap="p">
+          <slot name="title" mdc-unwrap="p">
             Hero Title
-          </ContentSlot>
+          </slot>
         </h1>
 
         <p class="description">
-          <ContentSlot :use="$slots.description" unwrap="p">
+          <slot name="description" mdc-unwrap="p">
             Hero default description.
-          </ContentSlot>
+          </slot>
         </p>
 
         <div v-if="$slots.extra" class="extra">
-          <ContentSlot :use="$slots.extra" unwrap="p" />
+          <slot name="extra" mdc-unwrap="p" />
         </div>
 
         <div class="actions">
-          <ContentSlot v-if="$slots.actions" :use="$slots.actions" unwrap="p" />
+          <slot v-if="$slots.actions" name="actions" mdc-unwrap="p" />
           <template v-else>
             <ButtonLink v-if="cta && cta.length" class="cta" size="medium" :href="(cta[1] as any)">
               {{ cta[0] }}
@@ -101,8 +109,25 @@ defineProps({
 
       <div class="support">
         <slot name="support">
-          <Terminal v-if="snippet" :content="snippet" />
-          <VideoPlayer v-else-if="video" :src="video" />
+          <div v-if="snippetLines.length" class="terminal">
+            <div class="terminal-bar">
+              <span class="terminal-dot" />
+              <span class="terminal-dot" />
+              <span class="terminal-dot" />
+            </div>
+            <pre class="terminal-body"><code><span
+              v-for="(line, i) in snippetLines" :key="i" class="terminal-line"
+            ><span
+              class="terminal-prompt"
+            >$</span> {{ line }}</span></code></pre>
+          </div>
+          <video
+            v-else-if="video"
+            :src="video"
+            class="hero-video"
+            controls
+            playsinline
+          />
         </slot>
       </div>
     </div>
@@ -127,7 +152,7 @@ defineProps({
   border-bottom: 1px solid rgba(156, 163, 175, 0.2);
   box-shadow: none;
 }
-html.dark .block-hero {
+.dark .block-hero {
   border-bottom-color: rgba(75, 85, 99, 0.3);
   box-shadow: none;
 }
@@ -154,7 +179,7 @@ html.dark .block-hero {
   );
   backdrop-filter: blur(1px);
 }
-html.dark .hero-bg-overlay {
+.dark .hero-bg-overlay {
   background: linear-gradient(
     180deg,
     rgba(12, 60, 38, 0.72) 0%,
@@ -224,7 +249,7 @@ html.dark .hero-bg-overlay {
   border-color: rgba(12, 75, 51, 0.45);
   background: rgba(255, 255, 255, 0.95);
 }
-html.dark .django-badge {
+.dark .django-badge {
   border-color: rgba(68, 183, 139, 0.35);
   background: rgba(9, 46, 32, 0.55);
   color: #89e7c3;
@@ -240,10 +265,10 @@ html.dark .django-badge {
 .dark-only {
   display: none;
 }
-html.dark .light-only {
+.dark .light-only {
   display: none;
 }
-html.dark .dark-only {
+.dark .dark-only {
   display: block;
 }
 
@@ -253,7 +278,7 @@ html.dark .dark-only {
   font-weight: 600;
   color: #0c4b33;
 }
-html.dark .announce {
+.dark .announce {
   color: #44b78b;
 }
 .announce :deep(a) {
@@ -266,7 +291,7 @@ html.dark .announce {
   font-weight: 800;
   letter-spacing: -0.025em;
   margin-bottom: 1.25rem;
-  color: var(--elements-text-primary-color-static, #111827);
+  color: var(--ui-text-highlighted);
 }
 @media (min-width: 640px) {
   .title {
@@ -278,7 +303,7 @@ html.dark .announce {
   font-size: 1.125rem;
   line-height: 1.6;
   margin-bottom: 2rem;
-  color: var(--elements-text-secondary-color-static, #4b5563);
+  color: var(--ui-text-muted);
 }
 
 .actions {
@@ -298,15 +323,57 @@ html.dark .announce {
   font-size: 0.95rem;
   font-weight: 600;
   line-height: 1;
-  color: var(--elements-text-secondary-color-static, #4b5563);
+  color: var(--ui-text-muted);
   text-decoration: none;
   transition: color 0.15s ease-in-out;
 }
 .secondary:hover {
   color: #0c4b33;
 }
-html.dark .secondary:hover {
+.dark .secondary:hover {
   color: #44b78b;
+}
+
+.terminal {
+  width: 100%;
+  max-width: 28rem;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(12, 75, 51, 0.35);
+  background-color: #071f16;
+  box-shadow: 0 20px 40px -12px rgba(7, 31, 22, 0.45);
+}
+.terminal-bar {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.65rem 0.9rem;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+.terminal-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.25);
+}
+.terminal-body {
+  margin: 0;
+  padding: 1rem 1.25rem 1.25rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: #d8f3e8;
+}
+.terminal-line {
+  display: block;
+  white-space: pre;
+}
+.terminal-prompt {
+  color: #44b78b;
+  user-select: none;
+}
+.hero-video {
+  width: 100%;
+  border-radius: 0.75rem;
 }
 
 .support {

@@ -1,0 +1,28 @@
+@theme static {
+  --font-sans: 'Roboto', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Django-adjacent greens */
+  --color-hurricane-50: #f0faf6;
+  --color-hurricane-100: #d8f3e8;
+  --color-hurricane-200: #b0e6d1;
+  --color-hurricane-300: #89e7c3;
+  --color-hurricane-400: #44b78b;
+  --color-hurricane-500: #20aa76;
+  --color-hurricane-600: #178a5e;
+  --color-hurricane-700: #0c4b33;
+  --color-hurricane-800: #0c3c26;
+  --color-hurricane-900: #092e20;
+  --color-hurricane-950: #071f16;
+}
+
+/*
+ * Nuxt UI dark defaults use zinc-900 (~#18181b). The previous site was near-black
+ * (#0b0a0a). Keep muted/elevated slightly above the base for surface contrast.
+ */
+.dark {
+  --ui-bg: #0b0a0a;
+  --ui-bg-muted: #141413;
+  --ui-bg-elevated: #1a1918;
+  --ui-bg-accented: #242322;
+}

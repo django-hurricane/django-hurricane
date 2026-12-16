@@ -1,13 +1,14 @@
-import antfu from '@antfu/eslint-config'
-import eslintPluginBetterTailwindcss from 'eslint-plugin-better-tailwindcss'
 // @ts-check
+import antfu from '@antfu/eslint-config'
+
+import betterTailwindcss from 'eslint-plugin-better-tailwindcss'
 import withNuxt from './.nuxt/eslint.config.mjs'
 
 export default withNuxt(
   antfu({
+    vue: true,
     formatters: {
       css: true,
-      html: true,
     },
     rules: {
       'no-console': 'warn',
@@ -17,7 +18,7 @@ export default withNuxt(
       '**/public/**/*.html',
     ],
   }),
-  eslintPluginBetterTailwindcss.configs.recommended,
+  betterTailwindcss.configs.recommended,
   {
     name: 'blueshoe/tailwindcss',
     rules: {
@@ -25,7 +26,7 @@ export default withNuxt(
     },
     settings: {
       'better-tailwindcss': {
-        cwd: '.',
+        entryPoint: 'app/assets/css/app.css',
       },
     },
   },

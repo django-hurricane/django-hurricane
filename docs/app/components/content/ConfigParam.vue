@@ -192,7 +192,7 @@ html.dark .meta-alias {
 .config-param-body {
   font-size: 0.9rem;
   line-height: 1.6;
-  color: var(--elements-text-secondary-color-static, #4b5563);
+  color: var(--ui-text-muted);
 }
 .config-param-body :deep(p) {
   margin: 0;
