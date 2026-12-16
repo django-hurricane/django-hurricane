@@ -22,6 +22,12 @@ export default defineNuxtConfig({
     port: 3000,
   },
 
+  router: {
+    options: {
+      scrollBehaviorType: 'smooth',
+    },
+  },
+
   fonts: {
     provider: 'google',
     families: [

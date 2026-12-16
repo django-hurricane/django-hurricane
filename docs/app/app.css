@@ -26,3 +26,7 @@
   --ui-bg-elevated: #1a1918;
   --ui-bg-accented: #242322;
 }
+
+html {
+  scroll-behavior: smooth;
+}

@@ -116,15 +116,15 @@ const classes = computed(() => [
   color: #fff;
 }
 
-:global(.dark) .button-link {
+html.dark .button-link {
   --button-primary: #20aa76;
   --button-secondary: #44b78b;
 }
-:global(.dark) .transparent {
+html.dark .transparent {
   color: #89e7c3;
   border-color: #44b78b;
 }
-:global(.dark) .transparent:hover {
+html.dark .transparent:hover {
   background-color: #20aa76;
   color: #fff;
 }
