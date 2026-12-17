@@ -25,57 +25,57 @@ High-performance, battle-tested, and built specifically for Django. Zero-config 
 ::
 
 ::landing-body
+
 ## Latest Release
 
-:::latest-release{version="2.0.0" date="November 2026" github-url="https://github.com/django-hurricane/django-hurricane/releases/tag/2.0.0" pypi-url="https://pypi.org/project/django-hurricane/2.0.0/"}
-:::
+:latest-release{version="2.0.0" date="November 2026" github-url="https://github.com/django-hurricane/django-hurricane/releases/tag/2.0.0" pypi-url="https://pypi.org/project/django-hurricane/2.0.0/"}
 
----
+:ProseHR
 
 ## Start Here
 
 From first install to production settings — three short stops through the docs.
 
-:::docs-path
-:::
+:docs-path
 
----
+:ProseHr
 
 ## Built for Production Excellence
 
-:::feature-boxes
-::::feature-box{tag="Engine" title="High-Performance Granian Core"}
-Fast HTTP parsing powered by Hyper & Tokio. Delivers zero-copy networking, async socket dispatch, and 2x higher throughput than Gunicorn or Tornado.
-::::
+  :::feature-boxes
+    ::::feature-box{tag="Engine" title="High-Performance Granian Core"}
+    Fast HTTP parsing powered by Hyper & Tokio. Delivers zero-copy networking, async socket dispatch, and 2x higher throughput than Gunicorn or Tornado.
+    ::::
 
-::::feature-box{tag="Edge Shield" title="Fast-404 Security Defense"}
-Instantly drops automated scanners (probing for `.php`, `/.env`, `/wp-admin/`) at the gateway in &lt;0.35 microseconds. Shields Django middleware, sessions, and database connection pools.
-::::
+    ::::feature-box{tag="Edge Shield" title="Fast-404 Security Defense"}
+    Instantly drops automated scanners (probing for `.php`, `/.env`, `/wp-admin/`) at the gateway in &lt;0.35 microseconds. Shields Django middleware, sessions, and database connection pools.
+    ::::
 
-::::feature-box{tag="DoS Defense" title="Token-Bucket Rate Limiter"}
-Gateway rate limiting with client IP resolution via `X-Forwarded-For` for load balancers and Ingress. Silently drops volumetric floods with zero log spam.
-::::
+    ::::feature-box{tag="DoS Defense" title="Token-Bucket Rate Limiter"}
+    Gateway rate limiting with client IP resolution via `X-Forwarded-For` for load balancers and Ingress. Silently drops volumetric floods with zero log spam.
+    ::::
 
-::::feature-box{tag="Resilience" title="Lifecycle Probes & Traffic Shedding"}
-Deep `/startup`, `/alive`, and `/ready` probes tied directly to Django state. Saturated worker backlogs automatically shed Ingress traffic before containers deadlock.
-::::
+    ::::feature-box{tag="Resilience" title="Lifecycle Probes & Traffic Shedding"}
+    Deep `/startup`, `/alive`, and `/ready` probes tied directly to Django state. Saturated worker backlogs automatically shed Ingress traffic before containers deadlock.
+    ::::
 
-::::feature-box{tag="Observability" title="Shared-Memory Prometheus Metrics"}
-Built-in `/metrics` exposition scraping request counts, latency averages, and queue depth. POSIX shared memory buffers aggregate cross-worker state with sub-microsecond overhead.
-::::
+    ::::feature-box{tag="Observability" title="Shared-Memory Prometheus Metrics"}
+    Built-in `/metrics` exposition scraping request counts, latency averages, and queue depth. POSIX shared memory buffers aggregate cross-worker state with sub-microsecond overhead.
+    ::::
 
-::::feature-box{tag="Zero Config" title="WSGI & ASGI Auto-Detection"}
-Run any project with `python manage.py serve`. Seamlessly auto-detects `WSGI_APPLICATION` or `ASGI_APPLICATION` from your settings with zero extra config files.
-::::
-:::
+    ::::feature-box{tag="Zero Config" title="WSGI & ASGI Auto-Detection"}
+    Run any project with `python manage.py serve`. Seamlessly auto-detects `WSGI_APPLICATION` or `ASGI_APPLICATION` from your settings with zero extra config files.
+    ::::
+  :::
 
----
+:ProseHr
 
 ## The Django-Native Advantage
 
 Django was developed with a batteries-included philosophy and gracefully handles complex web application challenges. But in production—whether running on a single Docker container, an AWS/Fly.io PaaS, or an autoscaling Kubernetes cluster—Django needs more than generic server wrappers like Gunicorn.
 
 ### It's Not Just About Running a Container
+
 Generic servers like Gunicorn, Uvicorn, and Nginx know nothing about Django settings, URL patterns, or database lifecycles. Hurricane brings **Django-native intelligence** to the application server layer:
 - **Edge Attack Immunity:** Automated bot vulnerability scans (`wp-login.php`, `.env`) are dropped at Tier 2 without ever touching Django middlewares or database connections.
 - **Traffic Shedding & Deadlock Detection:** Real queue depth metrics signal load balancers and orchestrators when worker queues saturate, diverting traffic before requests time out.
@@ -84,7 +84,7 @@ Generic servers like Gunicorn, Uvicorn, and Nginx know nothing about Django sett
 
 Hurricane solves these architectural friction points directly at the server layer, giving your Django applications the reliability and resilience required in modern cloud platforms.
 
----
+:ProseHr
 
 ## Proven Track Record
 
@@ -94,7 +94,7 @@ Developed and maintained by **[Blueshoe](https://www.blueshoe.io)** and open-sou
 - **Independently Benchmarked:** 2x throughput increase and 100% elimination of false probe flaps verified in the **[django-hurricane-bench](https://github.com/django-hurricane/django-hurricane-bench)** suite.
 - **Cloud-Native Standards:** Fully compliant with CNCF standards, OpenMetrics, and 12-factor application guidelines.
 
----
+:ProseHr
 
 ## Quickstart
 
@@ -133,35 +133,35 @@ python manage.py serve
 2026-10-21 12:00:00 INFO hurricane.server.general Startup time is 0.114 seconds
 ```
 
-:::button-link{href="/guides/getting-started"}
-Read the Getting Started Guide
-:::
+  :::button-link{href="/guides/getting-started"}
+  Read the Getting Started Guide
+  :::
 
-:::button-link{href="/roadmap/feature-roadmap" transparent}
-Explore the Product Roadmap &rarr;
-:::
+  :::button-link{href="/roadmap/feature-roadmap" transparent}
+  Explore the Product Roadmap &rarr;
+  :::
 
----
+:ProseHr
 
 ## The Blueshoe Cloud & Kubernetes Ecosystem
 
 Building and scaling cloud-native workloads? Discover other developer tools and consulting services created by the team at **[Blueshoe](https://www.blueshoe.io)**:
 
-:::ecosystem-cards
-::::ecosystem-card{logo="/img/ecosystem/gefyra.svg" title="Gefyra" tag="Local K8s Dev" url="https://gefyra.dev" link-text="Explore Gefyra &rarr;"}
-**Blazingly-fast local application development with Kubernetes.** Run and debug local code directly in any cluster without the tedious container build-and-push loop. Connect your IDE straight to remote cluster services for instant feedback.
-::::
+  :::ecosystem-cards
+    ::::ecosystem-card{logo="/img/ecosystem/gefyra.svg" title="Gefyra" tag="Local K8s Dev" url="https://gefyra.dev" link-text="Explore Gefyra &rarr;"}
+    **Blazingly-fast local application development with Kubernetes.** Run and debug local code directly in any cluster without the tedious container build-and-push loop. Connect your IDE straight to remote cluster services for instant feedback.
+    ::::
 
-::::ecosystem-card{logo="/img/ecosystem/pytest-kubernetes.svg" title="pytest-kubernetes" tag="Testing & CI" url="https://github.com/Blueshoe/pytest-kubernetes" link-text="View on GitHub &rarr;"}
-**Stop mocking Kubernetes. Test against the real thing.** A lightweight pytest plugin that orchestrates authentic local clusters (k3d, kind, minikube) with a single fixture—applying manifests, port-forwarding, and cleaning up automatically.
-::::
+    ::::ecosystem-card{logo="/img/ecosystem/pytest-kubernetes.svg" title="pytest-kubernetes" tag="Testing & CI" url="https://github.com/Blueshoe/pytest-kubernetes" link-text="View on GitHub &rarr;"}
+    **Stop mocking Kubernetes. Test against the real thing.** A lightweight pytest plugin that orchestrates authentic local clusters (k3d, kind, minikube) with a single fixture—applying manifests, port-forwarding, and cleaning up automatically.
+    ::::
 
-::::ecosystem-card{logo="/img/ecosystem/blueshoe.svg" title="Blueshoe Cloud Consulting" tag="Architecture & Services" url="https://www.blueshoe.io" link-text="Cloud Native Services &rarr;"}
-**Enterprise Kubernetes Architecture & Platform Modernization.** Partner with the creators of Hurricane and Gefyra. We help teams architect, migrate, and scale mission-critical Django and Python platforms with zero downtime.
-::::
-:::
+    ::::ecosystem-card{logo="/img/ecosystem/blueshoe.svg" title="Blueshoe Cloud Consulting" tag="Architecture & Services" url="https://www.blueshoe.io" link-text="Cloud Native Services &rarr;"}
+    **Enterprise Kubernetes Architecture & Platform Modernization.** Partner with the creators of Hurricane and Gefyra. We help teams architect, migrate, and scale mission-critical Django and Python platforms with zero downtime.
+    ::::
+  :::
 
----
+:ProseHr
 
 ## Community & Support
 

@@ -16,10 +16,6 @@
   --color-hurricane-950: #071f16;
 }
 
-/*
- * Nuxt UI dark defaults use zinc-900 (~#18181b). The previous site was near-black
- * (#0b0a0a). Keep muted/elevated slightly above the base for surface contrast.
- */
 .dark {
   --ui-bg: #0b0a0a;
   --ui-bg-muted: #141413;
