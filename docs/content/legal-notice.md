@@ -5,8 +5,6 @@ navigation: false
 icon: i-lucide-scale
 ---
 
-# Legal Notice
-
 ## Provider Identification according to § 5 TMG
 
 **Blueshoe GmbH**

@@ -5,8 +5,6 @@ navigation: false
 icon: i-lucide-lock
 ---
 
-# Privacy Policy
-
 Information on how we handle personal data on this website and documentation.
 
 ## Introduction
