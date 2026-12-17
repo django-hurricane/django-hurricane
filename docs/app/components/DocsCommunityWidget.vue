@@ -1,8 +1,10 @@
 <script setup lang="ts">
-const props = withDefaults(defineProps<{
+interface Props {
   threadSlug: string
   lang?: string
-}>(), {
+}
+
+const props = withDefaults(defineProps<Props>(), {
   lang: 'en',
 })
 
