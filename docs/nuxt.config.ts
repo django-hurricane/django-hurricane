@@ -9,7 +9,13 @@ export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
     '@barzhsieh/nuxt-content-mermaid',
+    '@blueshoe/community-widget',
   ],
+
+  community: {
+    apiBase: 'https://community.django-hurricane.io',
+    authCallback: true,
+  },
 
   compatibilityDate: '2026-11-06',
 
