@@ -70,8 +70,7 @@ const editLink = computed(() => {
   ].filter(Boolean).join('/')
 })
 
-const threadSlug = computed(() =>
-  (page.value?.path || route.path).replace(/^\/+|\/+$/g, ''),
+const threadSlug = computed(() => (page.value?.path || route.path).replace(/^\/+|\/+$/g, ''),
 )
 </script>
 
