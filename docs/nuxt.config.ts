@@ -48,8 +48,8 @@ export default defineNuxtConfig({
   contentMermaid: {
     loader: {
       // Mermaid types `themeVariables` as `any`; RuntimeDataMember maps `any` → `never`.
+      // Avoid light brand colors here — they override Mermaid's dark theme text.
       init: {
-        theme: 'base',
         flowchart: {
           padding: 20,
           nodeSpacing: 36,
@@ -69,33 +69,12 @@ export default defineNuxtConfig({
         },
         themeVariables: {
           fontSize: '16px',
-          background: 'transparent',
-          primaryColor: '#f0faf6',
-          primaryTextColor: '#0c3c26',
-          primaryBorderColor: '#0c4b33',
-          lineColor: '#0c4b33',
-          secondaryColor: '#d8f3e8',
-          tertiaryColor: '#f1f5f9',
-          mainBkg: '#ffffff',
-          nodeBorder: '#0c4b33',
-          clusterBkg: '#f1f5f9',
-          clusterBorder: '#64748b',
-          titleColor: '#0c3c26',
-          edgeLabelBackground: '#ffffff',
-          actorBkg: '#ffffff',
-          actorBorder: '#0c4b33',
-          actorTextColor: '#0f172a',
-          signalColor: '#0c4b33',
-          signalTextColor: '#0f172a',
-          noteBkgColor: '#d8f3e8',
-          noteTextColor: '#0c3c26',
-          noteBorderColor: '#20aa76',
         },
       } as unknown as import('@barzhsieh/nuxt-content-mermaid').RuntimeMermaidConfig,
     },
     theme: {
-      light: 'base',
-      dark: 'base',
+      light: 'default',
+      dark: 'dark',
     },
     toolbar: {
       buttons: {

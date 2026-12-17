@@ -26,3 +26,26 @@
 html {
   scroll-behavior: smooth;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Mermaid wrapper chrome — match site surfaces (diagram SVG uses Mermaid themes) */
+:root {
+  --ncm-code-bg: var(--ui-bg-muted, #f3f4f6);
+  --ncm-code-bg-hover: var(--ui-bg-elevated, #e5e7eb);
+  --ncm-border-color: var(--ui-border, #d1d5db);
+  --ncm-text: var(--ui-text, #111827);
+  --ncm-text-muted: var(--ui-text-muted, #4b5563);
+}
+
+.dark {
+  --ncm-code-bg: var(--ui-bg-muted, #141413);
+  --ncm-code-bg-hover: var(--ui-bg-elevated, #1a1918);
+  --ncm-border-color: var(--ui-border, #242322);
+  --ncm-text: var(--ui-text, #f9fafb);
+  --ncm-text-muted: var(--ui-text-muted, #a1a1aa);
+}
