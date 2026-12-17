@@ -1,5 +1,6 @@
 ---
-title: Django Hurricane - The Django-Native Application Server
+title: The Django-Native Application Server
+description: High-performance, battle-tested, and built specifically for Django. Zero-config WSGI & ASGI, built-in edge defense, and deep health observability—ready for Docker, Kubernetes, and Cloud.
 navigation: false
 ---
 

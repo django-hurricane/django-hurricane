@@ -8,8 +8,18 @@ export default defineAppConfig({
   },
   seo: {
     titleTemplate: '%s · Django Hurricane',
-    title: 'Django Hurricane - The Django-Native Application Server',
+    title: 'The Django-Native Application Server',
     description: 'The high-performance, Django-native application server with built-in edge defense, native static asset serving, and deep health observability.',
+    schema: {
+      type: 'SoftwareApplication',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Linux, macOS, Windows',
+      price: 0,
+      sameAs: [
+        'https://github.com/django-hurricane/django-hurricane',
+        'https://pypi.org/project/django-hurricane/',
+      ],
+    },
   },
   header: {
     title: 'Django Hurricane',
