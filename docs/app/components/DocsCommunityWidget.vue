@@ -24,8 +24,13 @@ const loadFailed = computed(() =>
   || !!reactionsError.value,
 )
 
-/** Only mount widgets after a successful comments load — avoids a reactions flash on failure. */
-const showWidgets = computed(() => !loadFailed.value && commentsStatus.value === 'success')
+const hasLoadedOnce = ref(commentsStatus.value === 'success')
+watch(commentsStatus, (status) => {
+  if (status === 'success')
+    hasLoadedOnce.value = true
+})
+
+const showWidgets = computed(() => !loadFailed.value && hasLoadedOnce.value)
 </script>
 
 <template>
