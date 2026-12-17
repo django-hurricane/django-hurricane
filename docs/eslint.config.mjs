@@ -1,6 +1,5 @@
 // @ts-check
 import antfu from '@antfu/eslint-config'
-
 import betterTailwindcss from 'eslint-plugin-better-tailwindcss'
 import withNuxt from './.nuxt/eslint.config.mjs'
 
