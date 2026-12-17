@@ -59,6 +59,8 @@
     "zadigetvoltaire"
   ],
 
+  "github-actions.remote-name": "upstream",
+
   "files.associations": {
     "*.css": "tailwindcss"
   },
