@@ -157,9 +157,15 @@ export default defineNuxtConfig({
     static: true,
     prerender: {
       crawlLinks: true,
-      routes: ['/sitemap.xml', '/robots.txt'],
+      routes: ['/sitemap.xml', '/robots.txt', '/community-widget-test'],
     },
     preset: 'github_pages',
+  },
+
+  routeRules: {
+    // Internal widget smoke-test page — keep out of robots / indexing.
+    '/community-widget-test': { robots: false },
+    '/community-widget-test/': { robots: false },
   },
 
   app: {

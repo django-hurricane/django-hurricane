@@ -43,6 +43,12 @@ useSeo({
   modifiedAt: (page.value as unknown as Record<string, unknown>).modifiedAt as string | undefined,
   breadcrumbs,
 })
+
+const pageMeta = page.value as unknown as Record<string, unknown>
+if (pageMeta.sitemap === false || (pageMeta.meta as Record<string, unknown> | undefined)?.sitemap === false) {
+  useSeoMeta({ robots: 'noindex, nofollow' })
+}
+
 watch(() => navigation?.value, () => {
   headline.value = findPageHeadline(navigation?.value, page.value?.path) || headline.value
 })
@@ -71,6 +77,15 @@ const editLink = computed(() => {
 })
 
 const threadSlug = computed(() => (page.value?.path || route.path).replace(/^\/+|\/+$/g, ''))
+
+const COMMUNITY_EXCLUDED_SLUGS = new Set([
+  'data-privacy',
+  'legal-notice',
+])
+
+const showCommunityWidget = computed(() =>
+  !!threadSlug.value && !COMMUNITY_EXCLUDED_SLUGS.has(threadSlug.value),
+)
 </script>
 
 <template>
@@ -104,10 +119,10 @@ const threadSlug = computed(() => (page.value?.path || route.path).replace(/^\/+
         :value="page"
       />
 
-      <DocsCommunityWidget
-        v-if="threadSlug"
-        :thread-slug="threadSlug"
-      />
+      <template v-if="showCommunityWidget">
+        <USeparator />
+        <DocsCommunityWidget :thread-slug="threadSlug" />
+      </template>
 
       <USeparator v-if="github">
         <div
