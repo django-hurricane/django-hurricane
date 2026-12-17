@@ -2,6 +2,10 @@
 export default defineNuxtConfig({
   extends: ['docus'],
 
+  devtools: {
+    enabled: true,
+  },
+
   modules: [
     '@nuxt/eslint',
     '@barzhsieh/nuxt-content-mermaid',
@@ -36,6 +40,8 @@ export default defineNuxtConfig({
         provider: 'google',
         weights: [300, 400, 700],
         styles: ['normal', 'italic'],
+        // Required so nuxt-og-image / Takumi can draw page titles on OG images.
+        global: true,
       },
       {
         name: 'Fira Mono',
@@ -43,6 +49,20 @@ export default defineNuxtConfig({
         weights: [400, 700],
       },
     ],
+  },
+
+  // github_pages is not in nuxt-og-image's preset map; static + node bindings
+  // make prerender use nitro-prerender compatibility instead of the unknown-preset warn.
+  ogImage: {
+    compatibility: {
+      runtime: {
+        browser: false,
+        resvg: 'node',
+        satori: 'node',
+        takumi: 'node',
+        sharp: 'node',
+      },
+    },
   },
 
   contentMermaid: {
@@ -127,6 +147,8 @@ export default defineNuxtConfig({
   },
 
   nitro: {
+    // Forces og-image to resolve nitro-prerender (known) instead of github-pages.
+    static: true,
     prerender: {
       crawlLinks: true,
       routes: ['/sitemap.xml', '/robots.txt'],

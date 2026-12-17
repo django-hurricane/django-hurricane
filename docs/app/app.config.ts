@@ -5,6 +5,13 @@ export default defineAppConfig({
       primary: 'hurricane',
       neutral: 'zinc',
     },
+    prose: {
+      codeIcon: {
+        conf: 'i-vscode-icons-file-type-config',
+        ini: 'i-vscode-icons-file-type-ini',
+        service: 'i-vscode-icons-file-type-systemd',
+      },
+    },
   },
   seo: {
     titleTemplate: '%s · Django Hurricane',
@@ -25,8 +32,6 @@ export default defineAppConfig({
     title: 'Django Hurricane',
     logo: {
       alt: 'Django Hurricane',
-      light: '/logo.png',
-      dark: '/logo.png',
     },
   },
   navigation: {
