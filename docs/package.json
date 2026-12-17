@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@barzhsieh/nuxt-content-mermaid": "^4.0.1",
+    "@blueshoe/community-widget": "^1.0.10",
     "@nuxt/eslint": "^1.17.0",
     "@vueuse/core": "^15.1.0",
     "better-sqlite3": "^12.11.1",
@@ -26,6 +27,7 @@
     "eslint": "^10.17.0",
     "eslint-plugin-better-tailwindcss": "^4.12.0",
     "eslint-plugin-format": "^2.0.1",
-    "nuxtseo-devtools-host": "^1.0.4"
+    "nuxtseo-devtools-host": "^1.0.4",
+    "sass": "^1.109.0"
   }
 }

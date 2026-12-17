@@ -49,4 +49,23 @@ export default defineAppConfig({
     branch: 'main',
     rootDir: 'docs',
   },
+  community: {
+    theme: {
+      // Match docs brand tokens from app/app.css + ButtonLink.
+      accent: '#0c4b33',
+      bg: '#ffffff',
+      color: '#18181b',
+      radius: '8px',
+      font: '\'Roboto\', system-ui, sans-serif',
+      buttonFont: '\'Roboto\', system-ui, sans-serif',
+      buttonFontWeight: 500,
+      headingFont: '\'Roboto\', system-ui, sans-serif',
+      headingFontWeight: 700,
+      dark: {
+        accent: '#20aa76',
+        bg: '#0b0a0a',
+        color: '#f9fafb',
+      },
+    },
+  },
 })

@@ -69,6 +69,8 @@ const editLink = computed(() => {
     `${page.value?.stem}.${page.value?.extension}`,
   ].filter(Boolean).join('/')
 })
+
+const threadSlug = computed(() => (page.value?.path || route.path).replace(/^\/+|\/+$/g, ''))
 </script>
 
 <template>
@@ -100,6 +102,11 @@ const editLink = computed(() => {
       <ContentRenderer
         v-if="page"
         :value="page"
+      />
+
+      <DocsCommunityWidget
+        v-if="threadSlug"
+        :thread-slug="threadSlug"
       />
 
       <USeparator v-if="github">
