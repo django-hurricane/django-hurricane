@@ -16,7 +16,7 @@
     "@blueshoe/community-widget": "^1.0.10",
     "@nuxt/eslint": "^1.17.0",
     "@vueuse/core": "^15.1.0",
-    "better-sqlite3": "^12.11.1",
+    "better-sqlite3": "^13.2.0",
     "docus": "latest",
     "nuxt": "^4.6.4",
     "simple-analytics-vue": "^3.1.0"
